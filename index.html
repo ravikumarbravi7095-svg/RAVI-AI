@@ -127,7 +127,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <h2>🎨 Generated Image</h2>
   <div id="imageResult" class="result hidden">
    <img id="generatedImage" alt="Generated image">
-   <a id="downloadImage" class="download" download="RAVI-AI-Image.png">⬇ Download Image</a>
+   <button id="downloadImage"
+onclick="downloadGeneratedImage()"
+style="display:block;width:100%;background:#168cff;color:white;padding:16px;margin-top:18px;font-size:18px;">
+⬇ DOWNLOAD IMAGE
+</button>
   </div>
  </section>
 
@@ -200,7 +204,6 @@ async function generate(){
    if(!response.ok||!data.success)throw new Error(data.error||"Image generation failed");
    const image=document.getElementById("generatedImage");
    image.src=data.image;
-   document.getElementById("downloadImage").href=data.image;
    document.getElementById("imageResult").classList.remove("hidden");
    setStatus("🎉 Image generated successfully!");
   }else{
@@ -255,7 +258,33 @@ async function pollVideo(id){
  }
  throw new Error("Video generation timed out. Check backend logs.");
 }
+async function downloadGeneratedImage(){
+ const image=document.getElementById("generatedImage");
 
+ if(!image.src){
+  alert("Please generate an image first.");
+  return;
+ }
+
+ try{
+  const response=await fetch(image.src);
+  if(!response.ok) throw new Error("Image download failed");
+
+  const blob=await response.blob();
+  const url=URL.createObjectURL(blob);
+
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="RAVI-AI-Image.png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }catch(error){
+  alert("Download failed: "+error.message);
+ }
+}
 function logout(){
  alert("If you use Supabase authentication, connect your existing logout function here.");
 }
