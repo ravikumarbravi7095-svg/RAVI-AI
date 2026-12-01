@@ -4,549 +4,311 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RAVI AI Studio</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>RAVI AI STUDIO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif}
-header{padding:17px 5%;display:flex;justify-content:space-between;align-items:center;background:#111a2e;border-bottom:1px solid #27334d}
-.logo{font-size:25px;font-weight:bold;color:#55c8ff}
-button,select,textarea,input{font:inherit}
-button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px;background:#168cff;color:white;font-weight:bold}
-button:disabled{opacity:.5;cursor:wait}
-.logout{background:#34445f}
-.container{max-width:1150px;margin:auto;padding:25px 18px}
-.welcome{margin-bottom:25px}
-.welcome h1{font-size:30px;margin-bottom:8px}
-.muted{color:#aab6cc}
-.section-title{font-size:21px;margin:25px 0 15px}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tool{background:#141e33;border:1px solid #2b3a58;border-radius:14px;padding:20px;cursor:pointer;transition:.2s}
-.tool:hover,.tool.active{border-color:#42b9ff;background:#1a2a45}
-.tool .emoji{font-size:30px}
-.tool h3{font-size:16px;margin:12px 0 7px}
-.tool p{font-size:13px;color:#aab6cc;line-height:1.5}
-.panel{margin-top:24px;padding:22px;background:#141e33;border:1px solid #2b3a58;border-radius:15px}
-label{display:block;margin:16px 0 8px;font-weight:bold}
-textarea,input,select{width:100%;padding:13px;background:#0b1426;color:white;border:1px solid #34445f;border-radius:9px}
-textarea{min-height:110px;resize:vertical}
-select option{background:#0b1426}
-.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.upload{border:1px dashed #55a9e9;padding:18px;text-align:center;border-radius:10px}
-.generate{width:100%;margin-top:20px;padding:15px;font-size:16px}
-.notice{background:#28233a;border:1px solid #65518b;color:#e4d8ff;padding:13px;border-radius:9px;line-height:1.5;margin-top:16px}
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.plan{background:#141e33;border:1px solid #2b3a58;padding:20px;border-radius:14px}
-.plan h3{color:#55c8ff}
-.result{margin-top:20px;padding:15px;background:#0b1426;border:1px solid #34445f;border-radius:12px}
-.result img,.result video{display:block;width:100%;max-width:800px;margin:15px auto;border-radius:10px}
-.download{display:inline-block;margin-top:12px;color:#55c8ff}
-footer{text-align:center;color:#8b9ab5;padding:25px}
-@media(max-width:750px){.tools{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:450px){.tools,.plans,.fields{grid-template-columns:1fr}.welcome h1{font-size:25px}}
+body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif}
+header{padding:18px;background:#111a2d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:1px solid #263653}
+.logo{font-size:23px;font-weight:bold;color:#4cc9ff}
+main{max-width:1000px;margin:auto;padding:20px}
+.card{background:#111a2d;border:1px solid #263653;border-radius:16px;padding:20px;margin:18px 0}
+h2{color:#4cc9ff}
+label{display:block;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border-radius:9px;border:1px solid #354968;background:#091222;color:white;font-size:16px}
+textarea{min-height:120px;resize:vertical}
+button{border:0;border-radius:9px;padding:13px 18px;background:#168cff;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#273750}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.result{margin-top:20px;padding:15px;background:#091222;border-radius:12px}
+.result img,.result video{width:100%;max-height:600px;object-fit:contain;border-radius:10px}
+.download{display:block;text-align:center;text-decoration:none;background:#168cff;color:white;padding:14px;border-radius:9px;margin-top:12px}
+#status{white-space:pre-wrap;line-height:1.6;color:#a9e5ff}
+.small{color:#9aabc3;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding:12px}header{padding:14px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">RAVI AI</div>
-  <button class="logout" onclick="logout()">Logout</button>
+ <div class="logo">✨ RAVI AI STUDIO</div>
+ <div>
+  <select id="language" style="width:auto" onchange="changeLanguage()">
+   <option value="te">తెలుగు</option>
+   <option value="en">English</option>
+  </select>
+  <button class="secondary" onclick="logout()">Logout</button>
+ </div>
 </header>
 
-<main class="container" id="dashboard" hidden>
+<main>
+ <section class="card">
+  <h2 id="welcome">మీ AI క్రియేషన్ స్టూడియోకి స్వాగతం</h2>
+  <p class="small">AI Video • Image • Creative Studio</p>
 
-<section class="welcome">
-<h1>Welcome to RAVI AI Studio 🚀</h1>
-<p class="muted">Create amazing AI videos and images in one place.</p>
-<p id="userEmail" class="muted"></p>
-</section>
+  <label>Generation Mode</label>
+  <select id="mode" onchange="changeMode()">
+   <option value="text-video">Text to Video</option>
+   <option value="text-image">Text to Image</option>
+   <option value="image-video">Image to Video</option>
+   <option value="video-video">Video to Video</option>
+  </select>
 
-<h2 class="section-title">AI Creation Tools</h2>
+  <label id="promptLabel">మీ Prompt రాయండి</label>
+  <textarea id="prompt" placeholder="Describe the image or video you want to create..."></textarea>
 
-<section class="tools">
-<div class="tool active" onclick="selectTool('text-video',this)">
-<div class="emoji">🎬</div>
-<h3>Text to Video</h3>
-<p>Convert text into an AI video.</p>
-</div>
+  <div class="grid">
+   <div>
+    <label>Visual Style</label>
+    <select id="style">
+     <option>2D</option>
+     <option>3D</option>
+     <option>Cinematic</option>
+     <option>Realistic</option>
+    </select>
+   </div>
+   <div>
+    <label>Duration</label>
+    <select id="duration">
+     <option value="5">5 seconds</option>
+     <option value="10">10 seconds</option>
+     <option value="15">15 seconds</option>
+     <option value="30">30 seconds</option>
+     <option value="60">60 seconds</option>
+    </select>
+   </div>
+   <div>
+    <label>Quality</label>
+    <select id="quality">
+     <option>540p</option>
+     <option>720p</option>
+     <option>1080p</option>
+     <option>2K</option>
+     <option>4K</option>
+     <option>8K</option>
+    </select>
+   </div>
+   <div>
+    <label>Aspect Ratio</label>
+    <select id="aspect">
+     <option value="9:16">9:16 Shorts</option>
+     <option value="16:9">16:9 YouTube</option>
+     <option value="8:8">8:8</option>
+     <option value="4:4">4:4</option>
+    </select>
+   </div>
+   <div>
+    <label>Video Audio Language</label>
+    <select id="audioLanguage">
+     <option value="Telugu">తెలుగు</option>
+     <option value="English">English</option>
+    </select>
+   </div>
+   <div>
+    <label>Subscription</label>
+    <select id="plan">
+     <option value="free">Free</option>
+     <option value="premium">Premium</option>
+    </select>
+   </div>
+  </div>
 
-<div class="tool" onclick="selectTool('text-image',this)">
-<div class="emoji">🎨</div>
-<h3>Text to Image</h3>
-<p>Create images from your imagination.</p>
-</div>
+  <div id="uploadArea" class="hidden">
+   <label id="uploadLabel">Upload Image or Video</label>
+   <input type="file" id="upload" accept="image/*,video/*">
+  </div>
 
-<div class="tool" onclick="selectTool('image-video',this)">
-<div class="emoji">🖼️</div>
-<h3>Image to Video</h3>
-<p>Turn images into animated videos.</p>
-</div>
+  <button id="generateButton" onclick="generate()">🚀 Generate</button>
+  <p id="status">Ready. Enter your prompt to begin.</p>
+ </section>
 
-<div class="tool" onclick="selectTool('video-video',this)">
-<div class="emoji">🎞️</div>
-<h3>Video to Video</h3>
-<p>Transform existing videos.</p>
-</div>
-</section>
+ <section class="card">
+  <h2>🎨 Generated Image</h2>
+  <div id="imageResult" class="result hidden">
+   <img id="generatedImage" alt="Generated image">
+   <a id="downloadImage" class="download" download="RAVI-AI-Image.png">⬇ Download Image</a>
+  </div>
+ </section>
 
-<section class="panel">
-<h2 id="toolTitle">🎬 Text to Video</h2>
-<p class="muted" id="toolDescription">Describe the video you want to create.</p>
+ <section class="card">
+  <h2>🎬 Generated Video</h2>
+  <div id="videoResult" class="result hidden">
+   <video id="generatedVideo" controls playsinline></video>
+   <a id="downloadVideo" class="download" download="RAVI-AI-Video.mp4">⬇ Download Video</a>
+  </div>
+ </section>
 
-<label for="prompt">Your Prompt</label>
-<textarea id="prompt" placeholder="Describe your video or image here..."></textarea>
-
-<div id="uploadArea" hidden>
-<label for="mediaFile">Upload Image or Video</label>
-<div class="upload">
-<input id="mediaFile" type="file" accept="image/*">
-<p class="muted">Choose a file from your device</p>
-</div>
-</div>
-
-<div class="fields">
-<div>
-<label for="duration">Duration</label>
-<select id="duration">
-<option value="5">5 Seconds</option>
-<option value="10">10 Seconds</option>
-<option value="12">12 Seconds</option>
-</select>
-</div>
-
-<div>
-<label for="quality">Video Quality</label>
-<select id="quality">
-<option value="720P">720P</option>
-</select>
-</div>
-
-<div>
-<label for="ratio">Aspect Ratio</label>
-<select id="ratio">
-<option>16:9</option>
-<option>9:16</option>
-<option>1:1</option>
-<option>4:3</option>
-<option>3:4</option>
-<option>21:9</option>
-</select>
-</div>
-
-<div>
-<label for="voice">Audio Language</label>
-<select id="voice">
-<option>Telugu</option>
-<option>English</option>
-<option>Hindi</option>
-<option>Tamil</option>
-<option>Kannada</option>
-<option>Malayalam</option>
-<option>No Voice</option>
-</select>
-</div>
-</div>
-
-<p class="muted" id="providerNote">
-Text-to-Video currently supports 4–12 seconds at 720P.
-</p>
-
-<button class="generate" id="generateButton" onclick="generate()">
-Generate with RAVI AI ✨
-</button>
-
-<div class="notice" id="status">
-Enter your prompt and click Generate to create a video.
-</div>
-<button
-  id="retryButton"
-  onclick="retryVideo()"
-  hidden
-  style="width:100%;margin-top:12px;background:#16a36a"
->
-  🔄 Retry Video
-</button>
-<div class="result" id="imageResult" hidden>
-<h3>🎨 Your Generated Image</h3>
-<img id="generatedImage" alt="RAVI AI generated image">
-<a id="downloadImage"
-   class="download"
-   download="RAVI-AI-Image.png"
-   style="display:inline-block;background:#168cff;color:white;padding:14px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:15px;">
-   ⬇ Download Image
-</a>
-</div>
-
-<div class="result" id="videoResult" hidden>
-<h3>🎬 Your Generated Video</h3>
-<video id="generatedVideo" controls playsinline></video>
-<a id="downloadVideo" class="download" target="_blank" rel="noopener">Open / Download Video</a>
-</div>
-</section>
-
-<h2 class="section-title">Our Plans</h2>
-
-<section class="plans">
-<div class="plan">
-<h3>FREE PLAN</h3>
-<h2>₹0 / Month</h2>
-<p>✓ Up to 15 seconds per video (plan limit)</p>
-<p>✓ Up to 59 generations per day</p>
-<p>✓ 540p / 720p quality (plan options)</p>
-<p>✓ Multiple aspect ratios</p>
-<p>✓ One generation at a time</p>
-</div>
-
-<div class="plan">
-<h3>PREMIUM PLAN</h3>
-<h2>₹399 / Month</h2>
-<p>✓ Up to 20-minute final videos</p>
-<p>✓ Up to 80 generations per day</p>
-<p>✓ 1080p / 2K / 4K / 8K options planned</p>
-<p>✓ All aspect ratios</p>
-<p>✓ Generation queue</p>
-<button onclick="alert('Premium payment integration is coming soon.')">Premium Coming Soon</button>
-</div>
-</section>
-
+ <section class="card">
+  <h2>✂️ Combine Videos</h2>
+  <p class="small">Select multiple video clips. This basic browser tool combines them when supported by your browser.</p>
+  <input type="file" id="clips" accept="video/*" multiple>
+  <button onclick="combineVideos()">Combine Selected Clips</button>
+  <p id="combineStatus"></p>
+  <video id="combinedVideo" controls class="hidden" style="width:100%;margin-top:12px"></video>
+  <a id="combinedDownload" class="download hidden" download="RAVI-AI-Combined.webm">⬇ Download Combined Video</a>
+ </section>
 </main>
 
-<div id="loading" style="text-align:center;padding:70px">
-Loading RAVI AI...
-</div>
-
-<footer>© 2026 RAVI AI | Created for your imagination</footer>
-
 <script>
-const SUPABASE_URL = "https://kezfijofsoshaybfwxmf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_TPZ-w9g6zedWYexUBVSTMA_l76XYhzY";
+const API="https://ravi-ai-backend.ravikumarbravi7095.workers.dev";
 
-const BACKEND_URL =
-"https://ravi-ai-backend.ravikumarbravi7095.workers.dev";
-
-const supabaseClient = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-const LOGIN_URL = "/RAVI-AI/login.html";
-
-async function checkUser(){
-const {data,error} = await supabaseClient.auth.getSession();
-
-document.getElementById("loading").hidden = true;
-
-if(error || !data.session){
-window.location.replace(LOGIN_URL);
-return;
+function changeLanguage(){
+ const te=document.getElementById("language").value==="te";
+ document.getElementById("welcome").textContent=te?"మీ AI క్రియేషన్ స్టూడియోకి స్వాగతం":"Welcome to your AI Creation Studio";
+ document.getElementById("promptLabel").textContent=te?"మీ Prompt రాయండి":"Write Your Prompt";
 }
 
-document.getElementById("dashboard").hidden = false;
-document.getElementById("userEmail").textContent =
-"Logged in as: " + data.session.user.email;
+function changeMode(){
+ const mode=document.getElementById("mode").value;
+ const uploadArea=document.getElementById("uploadArea");
+ uploadArea.classList.toggle("hidden",mode==="text-video"||mode==="text-image");
+ document.getElementById("uploadLabel").textContent=mode==="image-video"?"Upload Image":"Upload Video";
+ document.getElementById("upload").accept=mode==="image-video"?"image/*":"video/*";
+ document.getElementById("imageResult").classList.add("hidden");
+ document.getElementById("videoResult").classList.add("hidden");
 }
 
-async function logout(){
-const {error} = await supabaseClient.auth.signOut();
-
-if(error){
-alert(error.message);
-return;
+function setStatus(message){
+ document.getElementById("status").textContent=message;
 }
 
-window.location.replace(LOGIN_URL);
-}
-
-let currentTool = "text-video";
-
-function selectTool(tool,element){
-currentTool = tool;
-
-document.querySelectorAll(".tool").forEach(item=>{
-item.classList.remove("active");
-});
-
-element.classList.add("active");
-
-const titles = {
-"text-video":"🎬 Text to Video",
-"text-image":"🎨 Text to Image",
-"image-video":"🖼️ Image to Video",
-"video-video":"🎞️ Video to Video"
-};
-
-const descriptions = {
-"text-video":"Describe the video you want to create.",
-"text-image":"Describe the image you want to create.",
-"image-video":"Upload an image and describe its animation.",
-"video-video":"Upload a video and describe the transformation."
-};
-
-document.getElementById("toolTitle").textContent = titles[tool];
-document.getElementById("toolDescription").textContent = descriptions[tool];
-
-const uploadArea = document.getElementById("uploadArea");
-const fileInput = document.getElementById("mediaFile");
-
-uploadArea.hidden = tool !== "image-video" && tool !== "video-video";
-
-fileInput.accept = tool === "video-video" ? "video/*" : "image/*";
-fileInput.value = "";
-
-const duration = document.getElementById("duration");
-const quality = document.getElementById("quality");
-const ratio = document.getElementById("ratio");
-const providerNote = document.getElementById("providerNote");
-
-duration.disabled = tool === "text-image";
-quality.disabled = tool === "text-image";
-ratio.disabled = tool === "text-image";
-
-if(tool === "text-video"){
-duration.innerHTML = `
-<option value="5">5 Seconds</option>
-<option value="10">10 Seconds</option>
-<option value="12">12 Seconds</option>`;
-duration.value = "5";
-quality.innerHTML = `<option value="720P">720P</option>`;
-quality.value = "720P";
-providerNote.textContent =
-"Agnes AI currently supports 4–12 seconds at 720P for this model.";
-}
-
-if(tool === "text-image"){
-duration.disabled = true;
-quality.disabled = true;
-ratio.disabled = true;
-providerNote.textContent = "Text-to-Image uses the connected image generation service.";
-}
-
-if(tool === "image-video" || tool === "video-video"){
-providerNote.textContent =
-"This AI tool is not connected yet. Text-to-Video and Text-to-Image are the currently connected tools.";
-}
-
-document.getElementById("imageResult").hidden = true;
-document.getElementById("videoResult").hidden = true;
-
-document.getElementById("status").textContent =
-tool === "text-image"
-? "Enter an image prompt and click Generate."
-: tool === "text-video"
-? "Enter a video prompt and click Generate."
-: "This AI tool is not connected yet.";
-}
-
-function sleep(ms){
-return new Promise(resolve => setTimeout(resolve,ms));
-}
-
-async function generateVideo(prompt){
-const status = document.getElementById("status");
-const seconds = document.getElementById("duration").value;
-const aspectRatio = document.getElementById("ratio").value;
-
-status.textContent = "Submitting your video request to RAVI AI...";
-
-const createResponse = await fetch(
-BACKEND_URL + "/generate-video",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-prompt:prompt,
-seconds:seconds,
-aspect_ratio:aspectRatio
-})
-}
-);
-
-const createData = await createResponse.json();
-
-if(!createResponse.ok || !createData.success){
-throw new Error(
-createData.details?.error?.message ||
-createData.details?.message ||
-createData.error ||
-"Could not start video generation."
-);
-}
-
-const videoId =
-createData.video_id ||
-createData.task?.video_id;
-
-if(!videoId){
-throw new Error("Video task ID was not returned by the provider.");
-}
-
-status.textContent = "Video generation started. Please wait...";
-
-for(let attempt = 0; attempt < 300; attempt++){
-
-await sleep(2000);
-
-const statusResponse = await fetch(
-BACKEND_URL + "/video-status?video_id=" +
-encodeURIComponent(videoId)
-);
-
-const statusData = await statusResponse.json();
-
-if(!statusResponse.ok || !statusData.success){
-throw new Error(
-statusData.error || "Could not check video status."
-);
-}
-
-const videoData = statusData.video || {};
-const videoStatus = String(videoData.status || "").toLowerCase();
-const progress = videoData.progress;
-
-if(progress !== undefined){
-status.textContent =
-"Video generating... Progress: " + progress;
-}else{
-status.textContent = "Video generating... Please wait.";
-}
-
-if(videoStatus === "completed"){
-
-const videoUrl =
-videoData.url ||
-videoData.video_url ||
-videoData.output?.url;
-
-if(!videoUrl){
-throw new Error("Video completed, but no video URL was returned.");
-}
-
-const videoElement = document.getElementById("generatedVideo");
-const downloadElement = document.getElementById("downloadVideo");
-
-videoElement.src = videoUrl;
-downloadElement.href = videoUrl;
-
-document.getElementById("videoResult").hidden = false;
-
-status.textContent = "🎉 Your video was generated successfully!";
-return;
-}
-
-if(videoStatus === "failed" || videoStatus === "error"){
-throw new Error(
-videoData.error || "Video generation failed. Please try again."
-);
-}
-}
-
-throw new Error("Video is taking longer than expected. Please check again later.");
-}
-async function retryVideo(){
-
-document.getElementById("retryButton").hidden = true;
-
-if(currentTool !== "text-video"){
-currentTool = "text-video";
-}
-
-await generate();
-
-}
 async function generate(){
+ const mode=document.getElementById("mode").value;
+ const prompt=document.getElementById("prompt").value.trim();
+ const file=document.getElementById("upload").files[0];
+ const button=document.getElementById("generateButton");
 
-const prompt = document.getElementById("prompt").value.trim();
-const status = document.getElementById("status");
-const button = document.getElementById("generateButton");
-const imageResult = document.getElementById("imageResult");
-const videoResult = document.getElementById("videoResult");
+ if(!prompt){setStatus("Please enter a prompt.");return}
+ if((mode==="image-video"||mode==="video-video")&&!file){
+  setStatus("Please upload the required file.");return;
+ }
 
-if(!prompt){
-alert("Please enter your prompt.");
-return;
+ button.disabled=true;
+ setStatus("⏳ Generation started. Please wait...");
+ document.getElementById("imageResult").classList.add("hidden");
+ document.getElementById("videoResult").classList.add("hidden");
+
+ try{
+  if(mode==="text-image"){
+   const response=await fetch(API+"/generate-image",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({prompt:prompt+", "+document.getElementById("style").value+" style"})
+   });
+   const data=await response.json();
+   if(!response.ok||!data.success)throw new Error(data.error||"Image generation failed");
+   const image=document.getElementById("generatedImage");
+   image.src=data.image;
+   document.getElementById("downloadImage").href=data.image;
+   document.getElementById("imageResult").classList.remove("hidden");
+   setStatus("🎉 Image generated successfully!");
+  }else{
+   const form=new FormData();
+   form.append("prompt",prompt);
+   form.append("seconds",document.getElementById("duration").value);
+   form.append("aspect_ratio",document.getElementById("aspect").value);
+   form.append("quality",document.getElementById("quality").value);
+   form.append("style",document.getElementById("style").value);
+   form.append("audio_language",document.getElementById("audioLanguage").value);
+   if(file)form.append("file",file);
+
+   const response=await fetch(API+"/generate-video",{method:"POST",body:form});
+   const data=await response.json();
+   if(!response.ok||!data.success)throw new Error(data.error||"Video generation request failed");
+
+   if(data.video_url){
+    showVideo(data.video_url);
+   }else if(data.video_id){
+    await pollVideo(data.video_id);
+   }else{
+    throw new Error("Backend did not return a video URL or video ID.");
+   }
+  }
+ }catch(error){
+  setStatus("❌ Error: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
 }
 
-if(currentTool === "image-video" || currentTool === "video-video"){
-status.textContent = "This AI tool is not connected yet.";
-return;
+function showVideo(url){
+ const video=document.getElementById("generatedVideo");
+ video.src=url;
+ document.getElementById("downloadVideo").href=url;
+ document.getElementById("videoResult").classList.remove("hidden");
+ setStatus("🎉 Video generation completed!");
 }
 
-imageResult.hidden = true;
-videoResult.hidden = true;
-
-button.disabled = true;
-button.textContent = "Generating...";
-
-try{
-
-if(currentTool === "text-video"){
-
-await generateVideo(prompt);
-
-}else if(currentTool === "text-image"){
-
-status.textContent = "Please wait. RAVI AI is creating your image...";
-
-const response = await fetch(
-BACKEND_URL + "/generate-image",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-prompt:prompt
-})
-}
-);
-
-const data = await response.json();
-
-if(!response.ok || !data.success){
-throw new Error(data.error || "Image generation failed.");
+async function pollVideo(id){
+ for(let i=0;i<300;i++){
+  await new Promise(resolve=>setTimeout(resolve,2000));
+  const response=await fetch(API+"/video-status?video_id="+encodeURIComponent(id));
+  const data=await response.json();
+  if(data.status==="completed"||data.success&&data.video_url){
+   const url=data.video_url||data.video?.url;
+   if(!url)throw new Error("Video URL missing in completed response.");
+   showVideo(url);return;
+  }
+  if(data.status==="failed")throw new Error(data.error||"Video generation failed.");
+  setStatus("⏳ Video processing... "+(i+1)*2+" seconds");
+ }
+ throw new Error("Video generation timed out. Check backend logs.");
 }
 
-const image = document.getElementById("generatedImage");
-const download = document.getElementById("downloadImage");
-
-image.src = data.image;
-download.href = data.image;
-
-imageResult.hidden = false;
-status.textContent = "🎉 Your image was generated successfully!";
+function logout(){
+ alert("If you use Supabase authentication, connect your existing logout function here.");
 }
 
-}catch(error){
+async function combineVideos(){
+ const files=[...document.getElementById("clips").files];
+ const status=document.getElementById("combineStatus");
+ if(files.length<2){status.textContent="Please select at least two video clips.";return}
+ if(!window.MediaRecorder){status.textContent="Your browser does not support video recording.";return}
 
-const message = error.message || "";
+ try{
+  status.textContent="Combining clips...";
+  const canvas=document.createElement("canvas");
+  canvas.width=1280;canvas.height=720;
+  const ctx=canvas.getContext("2d");
+  const stream=canvas.captureStream(30);
+  const recorder=new MediaRecorder(stream,{mimeType:"video/webm"});
+  const chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const finished=new Promise(resolve=>recorder.onstop=resolve);
+  recorder.start();
 
-if(message.includes("video_queue_full") ||
-   message.toLowerCase().includes("video queue is full") ||
-   message.toLowerCase().includes("queue full")){
-
-status.textContent =
-"⚠️ ప్రస్తుతం AI వీడియో సర్వర్ బిజీగా ఉంది. దయచేసి 30–60 సెకన్లు వేచి ఉండి Retry Video బటన్ క్లిక్ చేయండి.";
-
-document.getElementById("retryButton").hidden = false;
-
-}else{
-
-status.textContent = "❌ సమస్య వచ్చింది: " + message;
-
+  for(const file of files){
+   const video=document.createElement("video");
+   video.src=URL.createObjectURL(file);
+   video.muted=true;
+   video.playsInline=true;
+   await new Promise((resolve,reject)=>{
+    video.onloadedmetadata=resolve;video.onerror=reject;
+   });
+   await video.play();
+   while(!video.ended){
+    ctx.fillStyle="#000";ctx.fillRect(0,0,canvas.width,canvas.height);
+    const scale=Math.min(canvas.width/video.videoWidth,canvas.height/video.videoHeight);
+    const w=video.videoWidth*scale,h=video.videoHeight*scale;
+    ctx.drawImage(video,(canvas.width-w)/2,(canvas.height-h)/2,w,h);
+    await new Promise(r=>requestAnimationFrame(r));
+   }
+   URL.revokeObjectURL(video.src);
+  }
+  recorder.stop();
+  await finished;
+  const blob=new Blob(chunks,{type:"video/webm"});
+  const url=URL.createObjectURL(blob);
+  const output=document.getElementById("combinedVideo");
+  output.src=url;output.classList.remove("hidden");
+  const link=document.getElementById("combinedDownload");
+  link.href=url;link.classList.remove("hidden");
+  status.textContent="Combined video is ready.";
+ }catch(error){
+  status.textContent="Combine failed: "+error.message;
+ }
 }
-
-}finally{
-
-button.disabled = false;
-button.textContent = "Generate with RAVI AI ✨";
-
-}
-}
-
-checkUser();
 </script>
-
 </body>
 </html>
